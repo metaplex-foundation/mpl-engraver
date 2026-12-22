@@ -10,12 +10,11 @@ publish = false
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
-borsh = "^0.10"
-mpl-token-metadata = "3.2.3"
-mpl-utils = "0.3.1"
+borsh = { version = "1.5", features = ["derive"] }
+mpl-token-metadata = "=5.1.2-alpha.2"
+mpl-utils = { version = "0.5.0", default-features = false }
 num-derive = "0.4.1"
 num-traits = "^0.2"
-shank = "0.3.0"
-solana-program = "1.16.23"
-spl-token = { version = "4.0.0", features = ["no-entrypoint"] }
+shank = "0.4.2"
+solana-program = "3.0.0"
 thiserror = "^1.0"

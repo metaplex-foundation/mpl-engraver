@@ -1,0 +1,12 @@
+{
+  "$comment": "Program descriptors for the shared CI in metaplex-foundation/actions. Toolchain pins live in .github/.env.",
+  "programs": [
+    {
+      "name": "engraver",
+      "package": "mpl-engraver-program",
+      "library": "mpl_engraver_program",
+      "manifest": "programs/engraver/Cargo.toml",
+      "workspace": "programs/engraver"
+    }
+  ]
+}

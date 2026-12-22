@@ -1,4 +1,4 @@
-use borsh::{BorshDeserialize, BorshSerialize};
+use borsh::BorshDeserialize;
 use mpl_token_metadata::accounts::{MasterEdition, Metadata};
 use mpl_utils::{assert_derivation, assert_owned_by, assert_signer};
 use solana_program::program_memory::sol_memcpy;
@@ -113,15 +113,17 @@ fn process_engrave<'a>(accounts: &'a [AccountInfo<'a>], args: EngraveArgs) -> Pr
             )?;
             msg!("Engraving metadata...");
 
-            let serialized_data = nft_metadata.try_to_vec()?;
+            let serialized_data = borsh::to_vec(&nft_metadata)?;
             // Reallocate the metadata account to the correct length.
-            metadata_info.realloc(serialized_data.len(), false)?;
+            metadata_info.resize(serialized_data.len())?;
             msg!("Writing metadata under the new owning program...");
-            sol_memcpy(
-                &mut metadata_info.data.borrow_mut(),
-                &serialized_data,
-                serialized_data.len(),
-            );
+            unsafe {
+                sol_memcpy(
+                    &mut metadata_info.data.borrow_mut(),
+                    &serialized_data,
+                    serialized_data.len(),
+                )
+            };
         }
         EngraveTarget::Edition => {
             msg!("Checking edition is owned by Engraver");
@@ -132,15 +134,17 @@ fn process_engrave<'a>(accounts: &'a [AccountInfo<'a>], args: EngraveArgs) -> Pr
             )?;
             msg!("Engraving edition...");
 
-            let serialized_data: Vec<u8> = edition.try_to_vec()?;
+            let serialized_data: Vec<u8> = borsh::to_vec(&edition)?;
             // Reallocate the edition account to the correct length.
-            edition_info.realloc(serialized_data.len(), false)?;
+            edition_info.resize(serialized_data.len())?;
             msg!("Writing edition under the new owning program...");
-            sol_memcpy(
-                &mut edition_info.data.borrow_mut(),
-                &serialized_data,
-                serialized_data.len(),
-            );
+            unsafe {
+                sol_memcpy(
+                    &mut edition_info.data.borrow_mut(),
+                    &serialized_data,
+                    serialized_data.len(),
+                )
+            };
         }
     }
 
